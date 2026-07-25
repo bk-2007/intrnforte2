@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaCareer | Premium Open Source Job Portal</title>
+    
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <!-- Navbar Header -->
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo" id="nav-logo-btn">
+                <i class="fa-solid fa-compass"></i>
+                <span>NovaCareer</span>
+            </a>
+            
+            <nav class="nav-links">
+                <div class="nav-item active" id="nav-search-btn"><i class="fa-solid fa-magnifying-glass"></i> Search Jobs</div>
+                <div class="nav-item" id="nav-dashboard-btn" style="display: none;"><i class="fa-solid fa-chart-line"></i> Dashboard</div>
+                
+                <!-- Guest Actions -->
+                <button class="btn btn-secondary btn-sm" id="nav-login-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+                
+                <!-- Authenticated User Menu (Dropdown style or simple row) -->
+                <div class="user-menu" id="nav-user-menu" style="display: none;">
+                    <img src="" class="user-avatar" id="nav-user-avatar" alt="Avatar">
+                    <span id="nav-user-name">User</span>
+                    <button class="btn btn-secondary btn-sm" id="nav-logout-btn" style="margin-left: 0.5rem; padding: 0.3rem 0.6rem;"><i class="fa-solid fa-power-off"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main View Containers -->
+    <main>
+        
+        <!-- ================= LANDING / SEARCH VIEW ================= -->
+        <section id="landing-view" class="view-section active">
+            <!-- Hero Header -->
+            <div class="hero">
+                <h1>Connecting Talent with <span>Opportunities</span></h1>
+                <p>Discover the next step in your career journey or post jobs for top-tier open-source developers worldwide.</p>
+                
+                <!-- Instant Search Panel -->
+                <div class="search-panel">
+                    <div class="search-input-group">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-keyword" placeholder="Job title, keywords, or company...">
+                    </div>
+                    <div class="search-input-group">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" id="search-location" placeholder="City, state, or Remote...">
+                    </div>
+                    <div class="search-input-group">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <select id="search-type">
+                            <option value="">All Job Types</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Remote">Remote</option>
+                            <option value="Contract">Contract</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="search-submit-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+                </div>
+            </div>
+
+            <!-- Job Listings & Sidebar -->
+            <div class="jobs-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filter-sidebar glass">
+                    <div class="filter-section">
+                        <h3 class="filter-title">Job Type</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="filter-job-type" value="Full-time"> Full-Time
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="filter-job-type" value="Part-time"> Part-Time
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="filter-job-type" value="Remote"> Remote
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="filter-job-type" value="Contract"> Contract
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3 class="filter-title">Experience Level</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="filter-exp" value="Entry"> Entry Level
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="filter-exp" value="Mid"> Mid Level
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="filter-exp" value="Senior"> Senior Level
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Job Cards List -->
+                <div class="jobs-results">
+                    <div class="section-header">
+                        <h2 class="section-title">Available Listings</h2>
+                        <span class="results-count" id="jobs-count-badge">0 opportunities found</span>
+                    </div>
+                    
+                    <div class="jobs-container" id="jobs-list-container">
+                        <!-- Dynamic Job Cards will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ROLE DASHBOARD VIEW ================= -->
+        <section id="dashboard-view" class="view-section">
+            <div class="dashboard-grid">
+                
+                <!-- Side Panel (Editable Profile) -->
+                <aside class="profile-card glass">
+                    <div class="profile-avatar-wrapper">
+                        <img src="" class="profile-avatar-large" id="profile-avatar-img" alt="Avatar">
+                    </div>
+                    <h2 class="profile-name" id="profile-display-name">Loading...</h2>
+                    <span class="profile-role-badge" id="profile-role-badge">Seeker</span>
+                    
+                    <div class="profile-info-list">
+                        <div class="profile-info-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span id="profile-display-email">email@example.com</span>
+                        </div>
+                        <div class="profile-info-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <span id="profile-display-phone">No phone listed</span>
+                        </div>
+                        <div class="profile-info-item">
+                            <i class="fa-solid fa-globe"></i>
+                            <a href="#" target="_blank" id="profile-display-website">No website</a>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary btn-sm" style="width: 100%;" id="edit-profile-trigger-btn"><i class="fa-solid fa-user-gear"></i> Edit Profile</button>
+                </aside>
+
+                <!-- Main Dashboard Workspaces -->
+                <div class="dashboard-workspace">
+                    
+                    <!-- ============ SEEKER WORKSPACE ============ -->
+                    <div id="seeker-workspace" style="display: none;">
+                        <div class="tab-nav">
+                            <div class="tab-nav-item active"><i class="fa-solid fa-briefcase"></i> My Applications</div>
+                        </div>
+                        
+                        <div class="tab-content-pane active">
+                            <div class="glass" style="padding: 1.5rem; overflow-x: auto;">
+                                <table class="apps-table" id="seeker-apps-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Role</th>
+                                            <th>Company</th>
+                                            <th>Applied Date</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="seeker-apps-list">
+                                        <!-- Dynamic application rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- ============ EMPLOYER WORKSPACE ============ -->
+                    <div id="employer-workspace" style="display: none;">
+                        <div class="tab-nav">
+                            <div class="tab-nav-item active" id="tab-nav-listings"><i class="fa-solid fa-list-check"></i> Active Listings</div>
+                            <button class="btn btn-primary btn-sm" id="post-job-trigger-btn" style="margin-left: auto;"><i class="fa-solid fa-plus"></i> Post a Job</button>
+                        </div>
+                        
+                        <!-- Job Listings List -->
+                        <div class="tab-content-pane active" id="employer-listings-pane">
+                            <div class="glass" id="employer-listings-container">
+                                <!-- Dynamic employer listings will go here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Single Job Applicants Manager (appears below listings list if active) -->
+                        <div class="applicants-manager glass" id="employer-applicants-manager" style="display: none;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--panel-border); padding-bottom: 1rem;">
+                                <h3>Applicants for <span id="app-manager-job-title" style="color: var(--secondary);">Job Title</span></h3>
+                                <button class="btn btn-secondary btn-sm" id="close-applicants-manager-btn"><i class="fa-solid fa-xmark"></i> Close</button>
+                            </div>
+                            <div id="applicants-list-container">
+                                <!-- Dynamic candidates list will go here -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- ================= AUTH MODAL ================= -->
+    <div class="modal-backdrop" id="auth-modal">
+        <div class="modal-content glass">
+            <button class="modal-close" id="auth-modal-close"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="auth-tab-login">Login</div>
+                <div class="auth-tab" id="auth-tab-register">Register</div>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="name@company.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign In</button>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="register-form" style="display: none;">
+                <div class="role-selector">
+                    <div class="role-option active" id="role-pill-seeker">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <h4>Job Seeker</h4>
+                    </div>
+                    <div class="role-option" id="role-pill-employer">
+                        <i class="fa-solid fa-building"></i>
+                        <h4>Employer</h4>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-name">Full Name / Company Name</label>
+                    <input type="text" id="register-name" required placeholder="John Doe or Acme Inc.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" required placeholder="name@company.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required placeholder="Min 6 characters">
+                </div>
+                
+                <button type="submit" class="btn btn-accent" style="width: 100%; margin-top: 1rem;">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= JOB DETAILS MODAL ================= -->
+    <div class="modal-backdrop" id="job-detail-modal">
+        <div class="modal-content glass" style="max-width: 750px;">
+            <button class="modal-close" id="job-detail-close"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div id="job-detail-modal-body">
+                <!-- Rendered dynamically -->
+            </div>
+            
+            <!-- Seeker Quick Apply box (Visible only for seekers) -->
+            <div id="seeker-apply-container" style="display: none; border-top: 1px solid var(--panel-border); padding-top: 1.5rem; margin-top: 1.5rem;">
+                <h4 style="margin-bottom: 1rem;">Apply for this Position</h4>
+                <form id="seeker-apply-form">
+                    <div class="form-group">
+                        <label for="apply-cover-letter">Cover Letter & Pitch</label>
+                        <textarea id="apply-cover-letter" required placeholder="Introduce yourself and explain why you're a great fit for this role..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-accent" id="submit-application-btn"><i class="fa-solid fa-paper-plane"></i> Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= EDIT PROFILE MODAL ================= -->
+    <div class="modal-backdrop" id="profile-edit-modal">
+        <div class="modal-content glass">
+            <button class="modal-close" id="profile-edit-close"><i class="fa-solid fa-xmark"></i></button>
+            <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;"><i class="fa-solid fa-user-pen"></i> Edit Profile Details</h3>
+            
+            <form id="profile-edit-form">
+                <div class="form-group">
+                    <label for="edit-profile-name">Name / Company Title</label>
+                    <input type="text" id="edit-profile-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-profile-phone">Contact Number</label>
+                    <input type="text" id="edit-profile-phone" placeholder="+1 (555) 019-2834">
+                </div>
+                <div class="form-group">
+                    <label for="edit-profile-website">Website URL</label>
+                    <input type="url" id="edit-profile-website" placeholder="https://example.com">
+                </div>
+                <div class="form-group">
+                    <label for="edit-profile-avatar">Avatar / Logo Image URL</label>
+                    <input type="url" id="edit-profile-avatar" placeholder="https://images.unsplash.com/photo-...">
+                </div>
+                <div class="form-group">
+                    <label for="edit-profile-bio">Bio / Description</label>
+                    <textarea id="edit-profile-bio" placeholder="Tell us about yourself or your company..."></textarea>
+                </div>
+                
+                <!-- Seeker fields -->
+                <div id="edit-profile-seeker-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="edit-profile-skills">Skills (Comma separated)</label>
+                        <input type="text" id="edit-profile-skills" placeholder="Python, Javascript, CSS, SQL">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-profile-experience">Work History & Experience</label>
+                        <textarea id="edit-profile-experience" placeholder="Detail your previous employment history and roles..."></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= POST / EDIT JOB MODAL ================= -->
+    <div class="modal-backdrop" id="job-form-modal">
+        <div class="modal-content glass">
+            <button class="modal-close" id="job-form-close"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="job-form-title" style="margin-bottom: 1.5rem; font-size: 1.5rem;"><i class="fa-solid fa-file-pen"></i> Post an Opportunity</h3>
+            
+            <form id="job-form-element">
+                <input type="hidden" id="job-form-id">
+                
+                <div class="form-group">
+                    <label for="job-title-input">Job Title</label>
+                    <input type="text" id="job-title-input" required placeholder="e.g. Senior Frontend Developer">
+                </div>
+                
+                <div class="form-group">
+                    <label for="job-type-input">Job Type</label>
+                    <select id="job-type-input" required>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Contract">Contract</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="job-location-input">Location</label>
+                    <input type="text" id="job-location-input" required placeholder="e.g. Remote, San Francisco, CA">
+                </div>
+                
+                <div class="form-group">
+                    <label for="job-salary-input">Salary Range (Optional)</label>
+                    <input type="text" id="job-salary-input" placeholder="e.g. $80k - $100k / year">
+                </div>
+                
+                <div class="form-group">
+                    <label for="job-deadline-input">Application Deadline</label>
+                    <input type="date" id="job-deadline-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="job-desc-input">Job Description</label>
+                    <textarea id="job-desc-input" required placeholder="Describe the role, responsibilities, and team environment..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="job-reqs-input">Job Requirements</label>
+                    <textarea id="job-reqs-input" required placeholder="Detail required skills, experience levels, qualifications..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-accent" style="width: 100%; margin-top: 1.5rem;" id="job-form-submit-btn"><i class="fa-solid fa-floppy-disk"></i> Post Listing</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toasts Container -->
+    <div id="toast-container"></div>
+
+    <!-- JavaScript Scripts -->
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/seeker.js"></script>
+    <script src="/static/js/employer.js"></script>
+</body>
+</html>
